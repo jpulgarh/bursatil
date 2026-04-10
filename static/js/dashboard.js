@@ -121,6 +121,19 @@ async function loadChartData(symbol) {
 function renderChart(symbol, data) {
     const traces = [];
     
+    // Limpiar gráficos adicionales existentes antes de renderizar
+    const existingRsiPlot = document.getElementById(`plot-rsi-${symbol}`);
+    if (existingRsiPlot) existingRsiPlot.remove();
+    
+    const existingVolumePlot = document.getElementById(`plot-volume-${symbol}`);
+    if (existingVolumePlot) existingVolumePlot.remove();
+    
+    const existingMacdPlot = document.getElementById(`plot-macd-${symbol}`);
+    if (existingMacdPlot) existingMacdPlot.remove();
+    
+    const existingBollingerPlot = document.getElementById(`plot-bollinger-${symbol}`);
+    if (existingBollingerPlot) existingBollingerPlot.remove();
+    
     // Gráfico de velas
     const candlestickTrace = {
         x: data.timestamps,
@@ -212,11 +225,12 @@ function renderChart(symbol, data) {
     
     // Crear gráfico de RSI en un subplot inferior si hay datos
     if (data.rsi && data.rsi.some(v => v > 0)) {
+        const chartCard = document.getElementById(`card-${symbol}`);
         const rsiDiv = document.createElement('div');
         rsiDiv.id = `plot-rsi-${symbol}`;
         rsiDiv.style.height = '150px';
         rsiDiv.style.marginTop = '10px';
-        document.getElementById(`plot-${symbol}`).parentNode.appendChild(rsiDiv);
+        chartCard.appendChild(rsiDiv);
         
         const rsiTrace = {
             x: data.timestamps,
@@ -261,11 +275,12 @@ function renderChart(symbol, data) {
     
     // Crear gráfico de volumen
     if (data.volume && data.volume.some(v => v > 0)) {
+        const chartCard = document.getElementById(`card-${symbol}`);
         const volumeDiv = document.createElement('div');
         volumeDiv.id = `plot-volume-${symbol}`;
         volumeDiv.style.height = '150px';
         volumeDiv.style.marginTop = '10px';
-        document.getElementById(`plot-${symbol}`).parentNode.appendChild(volumeDiv);
+        chartCard.appendChild(volumeDiv);
         
         const colors = data.close.map((close, i) => {
             if (i === 0) return '#22c55e';

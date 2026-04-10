@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Análisis de Acciones - NYSE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-2.35.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📊 Sistema de Análisis de Acciones - NYSE</h1>
+            <div class="header-controls">
+                <button id="refreshBtn" class="btn btn-primary" onclick="refreshAllData()">🔄 Actualizar</button>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span id="lastUpdate">Actualizado: --:--:--</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Add Stock Panel -->
+        <div class="add-stock-panel">
+            <input type="text" id="newStockSymbol" placeholder="Símbolo (ej: AAPL)" maxlength="5">
+            <button class="btn btn-success" onclick="addStock()">+ Agregar Acción</button>
+        </div>
+
+        <!-- Stock Tickers Sidebar -->
+        <div class="main-content">
+            <aside class="stock-sidebar">
+                <h3>Cotizaciones en Tiempo Real</h3>
+                <div id="stockTickers" class="stock-tickers">
+                    <!-- Stock tickers will be inserted here -->
+                </div>
+            </aside>
+
+            <!-- Charts Area -->
+            <main class="charts-area">
+                <div id="chartsContainer" class="charts-grid">
+                    <!-- Chart cards will be inserted here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Indicator Selection Modal -->
+    <div id="indicatorModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeIndicatorModal()">&times;</span>
+            <h3>Seleccionar Indicadores para <span id="modalStockSymbol"></span></h3>
+            <div class="indicator-options">
+                <label><input type="checkbox" value="rsi" checked> RSI (Relative Strength Index)</label>
+                <label><input type="checkbox" value="volume" checked> Volume</label>
+                <label><input type="checkbox" value="sma"> SMA (20 períodos)</label>
+                <label><input type="checkbox" value="ema"> EMA (12 y 26 períodos)</label>
+                <label><input type="checkbox" value="macd"> MACD</label>
+                <label><input type="checkbox" value="bollinger"> Bandas de Bollinger</label>
+            </div>
+            <button class="btn btn-primary" onclick="applyIndicators()">Aplicar Indicadores</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
